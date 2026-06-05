@@ -2,11 +2,6 @@ clc
 clear all
 close all
 
-% C-V2X Mode 4 Vehicular Communications
-%
-% Student clean implementation for reproducing the main validation plots:
-% Fig. 8a, Fig. 8b, Fig. 8c, Fig. 8d, Fig. 9, Fig. 10a, Fig. 10b.
-%
 % IMPORTANT IMPLEMENTATION NOTE:
 % The analytical equations are implemented in our own helper functions.
 % The equations are taken from the paper:
@@ -17,17 +12,6 @@ close all
 %   2) The exact simulation .fig files can optionally be loaded only for
 %      plotting simulation reference curves together with analytical curves.
 %
-% What is NOT used:
-%   - The original CV2XMode4_common.m
-%   - The original CV2XMode4_Step2.m
-%   - The original CV2XMode4_Step3.m
-%   - The original get_PL_SH.m
-%   - The original get_SINRdistribution.m
-%   - The original get_BLER.m
-%   - The original automatic figure saving commands
-%
-% No figure is saved automatically. Figures are only displayed.
-
 % Optional: select the official C-V2X repository folder only if you want to
 % overlay the simulation curves stored as .fig files. If you press Cancel,
 % only analytical curves will be plotted.
@@ -54,9 +38,9 @@ figureConfigs = { ...
     'Fig. 8c - PDR, Pt=20 dBm, lambda=20 Hz, S=4', 20, 20, 4, 190; ...
     'Fig. 8d - PDR, Pt=20 dBm, lambda=10 Hz, S=2', 20, 10, 2, 190};
 
-% ==============================================================
+% _____________________________________________
 % Fig. 8a - Fig. 8d: PDR versus distance
-% ==============================================================
+
 for cfg = 1:size(figureConfigs,1)
 
     figTitle = figureConfigs{cfg,1};
@@ -100,9 +84,8 @@ for cfg = 1:size(figureConfigs,1)
     legend(legendEntries, 'Location', 'southwest');
 end
 
-% ==============================================================
+% _____________________________________________
 % Fig. 9: Collision error probability
-% ==============================================================
 Pt = 20;
 lambda = 10;
 S = 4;
@@ -139,9 +122,8 @@ ylim([0 0.6]);
 xlim([0 500]);
 legend(legendEntries, 'Location', 'northwest');
 
-% ==============================================================
+% _____________________________________________
 % Fig. 10a: Half-duplex and propagation errors
-% ==============================================================
 figure('Name','Fig. 10a - HD and propagation errors');
 hold on
 grid on
@@ -177,9 +159,8 @@ ylabel('Probability');
 ylim([0 0.05]);
 xlim([0 500]);
 
-% ==============================================================
+% _____________________________________________
 % Fig. 10b: Sensing error probability
-% ==============================================================
 figure('Name','Fig. 10b - Sensing error probability');
 hold on
 grid on
@@ -200,4 +181,4 @@ ylabel('Probability');
 ylim([0 1]);
 xlim([0 500]);
 
-disp('All figures have been generated. No figures were saved automatically.');
+disp('All figures have been generated.');

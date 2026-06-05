@@ -9,8 +9,20 @@ function [PDR, deltaHD, deltaSEN, deltaPRO, deltaCOL, CBR] = my_calculate_cv2x_m
 %   - Eq. (14)-(34): collision error
 %   - Eq. (5)/(6): final PDR from normalized error components
 %
-% The function does not call the original GitHub model functions.
-
+% Input parameters:
+%    beta: traffic density in veh/m. Values tested: 0.1, 0.2 and 0.3.
+%    lambda: packet transmission frequency in Hz. Values tested: 10 and 20.
+%    Pt: transmission power in dBm. Values tested: 20 and 23.
+%    S: number of sub-channels. Values tested: 2 and 4.
+%    B: packet size in bytes. Values tested: 190.
+%
+% Output metrics:
+%    PDR: Packet Delivery Ratio for different Tx-Rx distances 
+%    deltaHD: probability of packet loss due to half-duplex transmissions for different Tx-Rx distances
+%    deltaSEN: probability of packet loss due to a received signal power below the sensing power threshold for different Tx-Rx distances
+%    deltaPRO: probability of packet loss due to propagation effects for different Tx-Rx distances
+%    deltaCOL: probability of packet loss due to packet collisions for different Tx-Rx distances
+%    CBR: Channel Busy Ratio between 0 and 1
     Psen = -90.5;
     step_dB = 0.1;
 
